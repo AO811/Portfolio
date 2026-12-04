@@ -21,11 +21,13 @@
 
 .project-track {
   display: flex;
+  width: 100%;
 }
 
 .project-slide {
   display: flex;
-  min-width: 100%;
+  min-width: 0;
+  flex: 0 0 100%;
   align-items: center;
   justify-content: center;
   gap: clamp(1.5rem, 4vw, 3.5rem);
@@ -164,6 +166,11 @@
   border-color: var(--color-accent);
   background: var(--color-accent);
   color: var(--color-on-accent);
+}
+
+.project-selector button:disabled {
+  cursor: wait;
+  opacity: 0.6;
 }
 
 @media (max-width: 768px) {
