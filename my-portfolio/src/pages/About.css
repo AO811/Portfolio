@@ -1,201 +1,125 @@
 .about {
-  padding: 60px 10%;
-  background-color: #0d1117; /* dark background */
-  color: #e6edf3;
+  padding: var(--section-padding) clamp(1.5rem, 8vw, 7rem);
+  background: var(--color-bg-muted);
+  color: var(--color-text);
 }
 
 .about-container {
   display: flex;
-  gap: 50px;
+  max-width: var(--content-width);
   align-items: flex-start;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  margin: 0 auto;
 }
 
-.about-bio, 
+.about-bio,
 .about-skills {
   flex: 1;
+  min-width: 0;
 }
 
 .about h2 {
-  font-size: 3rem;
-  margin-bottom: 20px;
-  color: #58a6ff;
+  margin-bottom: 1.25rem;
+  color: var(--color-accent);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1.2;
 }
 
 .about-bio p {
-  font-size: 1.1rem;
-  line-height: 1.6;
-  margin-bottom: 15px;
+  margin-bottom: 1rem;
+  color: var(--color-muted);
+  font-size: 1.04rem;
+  line-height: 1.8;
 }
 
-.about-collab h3 {
-    font-size: 1.6rem;
-    margin-bottom: 10px;
-    color: #58a6ff;
+.about .highlight {
+  color: var(--color-secondary);
+  font-weight: 700;
 }
 
-.highlight {
-  color: #f39c12;
-  font-weight: bold;
-}
-
-/* Skill Categories */
 .skill-category {
-  margin-bottom: 25px;
+  margin-bottom: 1.6rem;
 }
 
-.skill-category h3 {
-  font-size: 1.2rem;
-  color: #f39c12;
-  margin-bottom: 10px;
+.skill-category h3,
+.about-collab h3 {
+  margin-bottom: 0.7rem;
+  color: var(--color-secondary);
+  font-size: 1.15rem;
 }
 
-/* Pill containers */
 .skill-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 0.55rem;
 }
 
 .skill-pill {
-  background: #161b22;
-  border: 2px solid #00ff6a;
-  padding: 6px 14px;
-  border-radius: 50px;
-  font-size: 0.95rem;
-  color: #e6edf3;
-  transition: all 0.3s ease;
-  cursor: default;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
 
 .skill-pill:hover {
-  background: #0d1117;
-  border-color: #00ff6a;
-  color: #00ff6a;
-  box-shadow: 0 0 8px #00ff6a;
+  border-color: var(--color-accent);
+  background: var(--color-surface-raised);
+  color: var(--color-accent);
 }
 
-/* Responsive */
-@media (max-width: 900px) {
-  .about-container {
-    flex-direction: column;
-  }
-}
-
-/*Collaborate */
 .about-collab {
+  max-width: 760px;
+  margin: 3rem auto 0;
   text-align: center;
-  margin-top: 40px;
 }
 
 .about-collab h3 {
-  font-size: 1.6rem;
-  margin-bottom: 10px;
+  font-size: 1.35rem;
 }
 
 .about-collab p {
-  font-size: 1.1rem;
-  margin-bottom: 15px;
+  margin-bottom: 0.8rem;
+  color: var(--color-muted);
 }
 
 .arrow {
-  font-size: 2rem;
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-accent);
   cursor: pointer;
+  font-size: 2rem;
   animation: bounce 1.5s infinite;
+}
+
+.arrow:hover {
+  color: var(--color-secondary);
 }
 
 @keyframes bounce {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(8px); }
+  50% { transform: translateY(6px); }
 }
 
-.arrow:hover {
-  color: #00ff6a; /* neon hover */
-}
-
-/* --------------------- */
-/* 📱 Responsive Styles */
-/* --------------------- */
-
-/* Tablets (<= 1024px) */
-@media (max-width: 1024px) {
-  .about {
-    padding: 50px 8%;
-  }
-
-  .about h2 {
-    font-size: 2.5rem;
-  }
-
+@media (max-width: 900px) {
   .about-container {
-    gap: 30px;
+    flex-direction: column;
+    gap: 2rem;
   }
 }
-.arrow:hover {
-  color: #00ff6a; /* neon hover */
-}
 
-/* Tablets & small laptops (<= 768px) */
 @media (max-width: 768px) {
-  .about {
-    padding: 40px 6%;
-  }
-
-  .about-container {
-    flex-direction: column; /* stack bio & skills */
-    gap: 25px;
-  }
-
-  .about h2 {
-    font-size: 2.2rem;
-    text-align: center;
-  }
-
-  .about-bio p {
-    font-size: 1rem;
-    text-align: center;
-  }
-
+  .about h2,
+  .about-bio p,
   .about-skills {
     text-align: center;
   }
 
-  .skill-pill {
-    font-size: 0.9rem;
-    padding: 6px 12px;
+  .skill-list {
+    justify-content: center;
   }
 }
-
-/* Mobile phones (<= 480px) */
-@media (max-width: 480px) {
-  .about {
-    padding: 30px 5%;
-  }
-
-  .about h2 {
-    font-size: 1.8rem;
-  }
-
-  .about-bio p {
-    font-size: 0.95rem;
-  }
-
-  .about-collab h3 {
-    font-size: 1.3rem;
-  }
-
-  .about-collab p {
-    font-size: 1rem;
-  }
-
-  .skill-pill {
-    font-size: 0.85rem;
-    padding: 5px 10px;
-  }
-
-  .arrow {
-    font-size: 1.5rem;
-  }
-  .arrow:hover {
-  color: #00ff6a; /* neon hover */
-}
-} 

@@ -1,244 +1,208 @@
-/* ===========================
-   📚 Research Section Styling
-   =========================== */
-
 .research-section {
-  padding: 60px 10%;
-  background: #0d1117;/* slightly darker than about */
-  color: #e6edf3;
+  padding: var(--section-padding) clamp(1.5rem, 8vw, 7rem);
+  background: var(--color-bg-muted);
+  color: var(--color-text);
 }
 
 .research-container {
-  max-width: 1100px;
+  max-width: var(--content-width);
   margin: 0 auto;
 }
 
-/* Header */
-
 .research-header {
-  margin-bottom: 35px;
+  margin-bottom: 2rem;
 }
 
 .research-title {
-  font-size: 3rem;
-  margin-bottom: 10px;
-  color: #58a6ff; /* same accent as About h2 */
+  margin-bottom: 0.6rem;
+  color: var(--color-accent);
+  font-size: clamp(2rem, 4vw, 2.8rem);
 }
 
 .research-subtitle {
-  font-size: 1.05rem;
-  line-height: 1.6;
-  color: #c9d1d9;
   max-width: 700px;
+  color: var(--color-muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
 }
 
-/* Featured Label */
-
 .research-featured {
-  margin-bottom: 40px;
+  margin-bottom: 2.5rem;
 }
 
 .research-label {
+  margin-bottom: 0.6rem;
+  color: var(--color-secondary);
   font-size: 0.9rem;
-  text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: #f39c12;
-  margin-bottom: 10px;
+  text-transform: uppercase;
 }
 
-/* Cards */
-
 .research-card {
-  background: #010409;
-  border-radius: 16px;
-  border: 1px solid #21262d;
-  padding: 20px 22px;
-  margin-bottom: 18px;
-  box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   position: relative;
   overflow: hidden;
+  margin-bottom: 1.1rem;
+  padding: clamp(1.2rem, 3vw, 1.8rem);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--color-surface);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .research-card--featured {
-  border: 2px solid #58a6ff;
-  box-shadow: 0 0 18px rgba(88, 166, 255, 0.35);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 24px var(--color-accent-glow);
 }
 
 .research-card:hover {
-  transform: translateY(-4px);
-  border-color: #00ff6a;
-  box-shadow: 0 0 10px #00ff6a;
+  transform: translateY(-3px);
+  border-color: var(--color-accent);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
 }
-
-/* Card Header */
 
 .research-card-header {
   display: flex;
-  justify-content: space-between;
-  gap: 16px;
   align-items: flex-start;
-  margin-bottom: 14px;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
 }
 
 .research-card-heading {
   flex: 1;
 }
 
-/* Text */
-
 .research-paper-title {
-  font-size: 1.35rem;
+  margin-bottom: 0.4rem;
+  color: var(--color-secondary);
+  font-size: 1.3rem;
   font-weight: 700;
-  color: #f39c12;
-  margin-bottom: 6px;
+  line-height: 1.4;
 }
 
 .research-paper-meta {
+  margin-bottom: 0.25rem;
+  color: var(--color-muted);
   font-size: 0.95rem;
-  color: #8b949e;
-  margin-bottom: 4px;
 }
 
 .research-paper-authors,
 .research-paper-location {
+  color: var(--color-muted);
   font-size: 0.9rem;
-  color: #9ca3af;
 }
 
 .research-abstract {
+  margin: 0.8rem 0 1rem;
+  color: var(--color-muted);
   font-size: 0.98rem;
-  line-height: 1.6;
-  color: #c9d1d9;
-  margin: 10px 0 14px;
+  line-height: 1.7;
 }
 
-/* Status badge */
-
 .research-status-badge {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  padding: 6px 12px;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--color-border);
   border-radius: 999px;
-  border: 1px solid #30363d;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
-/* Variants (you can add more later like 'under-review', 'preprint') */
 .research-status-presented {
-  border-color: #00ff6a;
-  color: #00ff6a;
-  background: rgba(0, 255, 106, 0.08);
+  border-color: var(--color-accent);
+  background: var(--color-accent-glow);
+  color: var(--color-accent);
 }
 
-/* Contributions */
-
 .research-contributions {
-  margin-top: 6px;
-  margin-bottom: 10px;
+  margin: 0.6rem 0 1rem;
 }
 
 .research-contributions-title {
+  margin-bottom: 0.4rem;
+  color: var(--color-secondary);
   font-size: 1rem;
   font-weight: 600;
-  color: #f39c12;
-  margin-bottom: 6px;
 }
 
 .research-contributions-list {
-  list-style: disc;
-  padding-left: 20px;
   margin: 0;
+  padding-left: 1.25rem;
 }
 
 .research-contribution-item {
+  margin-bottom: 0.25rem;
+  color: var(--color-muted);
   font-size: 0.95rem;
-  color: #c9d1d9;
-  margin-bottom: 4px;
 }
 
-/* Tags */
-
-.research-tags {
+.research-tags,
+.research-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 6px;
+  gap: 0.5rem;
+}
+
+.research-tags {
+  margin-top: 0.6rem;
 }
 
 .research-tag {
-  font-size: 0.8rem;
-  padding: 5px 11px;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--color-border);
   border-radius: 999px;
-  background: transparent;
-  border: 2px solid #9ca3af;
-  transition: all 0.3s ease;
-  color: #e6edf3;
+  background: var(--color-surface-raised);
+  color: var(--color-text);
   cursor: default;
+  font-size: 0.8rem;
+  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .research-tag:hover {
-    background: #0d1117;
-    border-color: #00ff6a;
-    color: #00ff6a;
-    box-shadow: 0 0 8px #00ff6a;
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }
-
-/* Links / Buttons */
 
 .research-links {
-  margin-top: 14px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  margin-top: 1rem;
 }
 
-.research-button {
-  font-size: 0.9rem;
-  padding: 7px 14px;
-  border-radius: 999px;
-  border: 2px solid #00ff6a;
-  background: #161b22;
-  color: #e6edf3;
+.research-button,
+.research-button-primary {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.65rem;
+  background: var(--color-surface-raised);
+  color: var(--color-text);
   cursor: pointer;
+  font-size: 0.9rem;
   text-decoration: none;
-  transition: all 0.3s ease;
-}
-
-.research-button:hover {
-   background: #0d1117;
-   border-color: #00ff6a;
-   color: #00ff6a;
-   box-shadow: 0 0 8px #00ff6a;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
 
 .research-button-primary {
-  font-size: 0.9rem;
-  padding: 7px 14px;
-  border-radius: 999px;
-  border: 2px solid #00ff6a;
-  background: #161b22;
-  color: #e6edf3;
-  cursor: pointer;
-  text-decoration: none;
-  transition: all 0.3s ease;
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
+.research-button:hover,
 .research-button-primary:hover {
-  border-color: #00ff6a;
-  color: #00ff6a;
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
-
-/* List Section */
 
 .research-list-section {
-  margin-top: 20px;
+  margin-top: 1.25rem;
 }
 
 .research-list-title {
+  margin-bottom: 0.9rem;
+  color: var(--color-accent);
   font-size: 1.4rem;
-  margin-bottom: 14px;
-  color: #58a6ff;
 }
 
 .research-list {
@@ -246,55 +210,24 @@
   flex-direction: column;
 }
 
-/* ===========================
-   📱 Responsive Styles
-   =========================== */
-
-/* Tablets (<= 1024px) */
-@media (max-width: 1024px) {
-  .research-section {
-    padding: 50px 8%;
-  }
-
-  .research-title {
-    font-size: 2.5rem;
-  }
-}
-
-/* Tablets & small laptops (<= 768px) */
 @media (max-width: 768px) {
   .research-section {
-    padding: 40px 6%;
+    padding: 3.5rem 1.5rem;
   }
 
-  .research-title {
-    font-size: 2.2rem;
-    text-align: center;
-  }
-
+  .research-title,
   .research-subtitle {
     text-align: center;
-    font-size: 1rem;
   }
 
   .research-card-header {
     flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .research-status-badge {
-    align-self: flex-start;
   }
 }
 
-/* Mobile phones (<= 480px) */
 @media (max-width: 480px) {
   .research-section {
-    padding: 30px 5%;
-  }
-
-  .research-title {
-    font-size: 1.8rem;
+    padding: 2.5rem 1rem;
   }
 
   .research-paper-title {
@@ -307,21 +240,8 @@
     font-size: 0.85rem;
   }
 
-  .research-abstract {
-    font-size: 0.9rem;
-  }
-
+  .research-abstract,
   .research-contribution-item {
-    font-size: 0.88rem;
-  }
-
-  .research-button {
-    font-size: 0.85rem;
-    padding: 6px 11px;
-  }
-
-  .research-tag {
-    font-size: 0.78rem;
-    padding: 4px 9px;
+    font-size: 0.9rem;
   }
 }

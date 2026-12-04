@@ -55,6 +55,10 @@ function Projects() {
 
   // Auto-slide every 8s
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return undefined;
+    }
+
     autoSlideRef.current = setInterval(() => {
       setCurrentIndex((prev) => prev + 1);
     }, 8000);
@@ -134,15 +138,14 @@ function Projects() {
       </div>
 
       {/* Navigation */}
-      <div className="container">
-        <div className="pane">
-          <label className="label" onClick={prevProject}>
-            <span>❮</span>
-          </label>
-          <label className="label" onClick={nextProject}>
-            <span>❯</span>
-          </label>
-          <span className="selection"></span>
+      <div className="project-selector-container">
+        <div className="project-selector">
+          <button type="button" aria-label="Previous project" onClick={prevProject}>
+            ‹
+          </button>
+          <button type="button" aria-label="Next project" onClick={nextProject}>
+            ›
+          </button>
         </div>
       </div>
     </section>
