@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import ThemePicker from "./ThemePicker";
 import "./Navbar.css";
 
 function Navbar({ refs }) {
@@ -11,6 +12,7 @@ function Navbar({ refs }) {
       { id: "home", ref: refs.homeRef },
       { id: "about", ref: refs.aboutRef },
       { id: "projects", ref: refs.projectsRef },
+      { id: "research", ref: refs.researchRef },
       { id: "contact", ref: refs.contactRef },
     ];
 
@@ -33,7 +35,10 @@ function Navbar({ refs }) {
 
   // Scroll to section on click
   const scrollToSection = (ref) => {
-    ref.current.scrollIntoView({ behavior: "smooth" });
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth";
+    ref.current.scrollIntoView({ behavior });
     setOpen(false); // close mobile menu
   };
 
@@ -41,7 +46,7 @@ function Navbar({ refs }) {
     <nav className="navbar">
       <h1 className="logo">A B H I K &nbsp; D A S</h1>
 
-      <div className={`nav-links ${open ? "open" : ""}`}>
+      <div id="primary-navigation" className={`nav-links ${open ? "open" : ""}`}>
         <button
           className={active === "home" ? "active" : ""}
           onClick={() => scrollToSection(refs.homeRef)}
@@ -61,21 +66,32 @@ function Navbar({ refs }) {
           Projects
         </button>
         <button
+          className={active === "research" ? "active" : ""}
+          onClick={() => scrollToSection(refs.researchRef)}
+        >
+          Research
+        </button>
+        <button
           className={active === "contact" ? "active" : ""}
           onClick={() => scrollToSection(refs.contactRef)}
         >
           Contact
         </button>
+        <ThemePicker />
       </div>
 
-      <div
+      <button
+        type="button"
+        aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={open}
+        aria-controls="primary-navigation"
         className={`hamburger ${open ? "open" : ""}`}
         onClick={() => setOpen(!open)}
       >
         <span></span>
         <span></span>
         <span></span>
-      </div>
+      </button>
     </nav>
   );
 }

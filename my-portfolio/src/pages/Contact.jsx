@@ -83,6 +83,7 @@ export default function Contact() {
               href="https://github.com/AO811"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="GitHub profile"
             >
               <FaGithub />
             </a>
@@ -90,6 +91,7 @@ export default function Contact() {
               href="https://www.linkedin.com/in/abhik-das-284b0a253/"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="LinkedIn profile"
             >
               <FaLinkedin />
             </a>
@@ -97,6 +99,7 @@ export default function Contact() {
               href="https://www.instagram.com/__abhik__das__/"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Instagram profile"
             >
               <FaInstagram />
             </a>
@@ -104,6 +107,7 @@ export default function Contact() {
               href="https://x.com/AbhikDa08116820"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="X profile"
             >
               <FaTwitter />
             </a>
@@ -115,7 +119,13 @@ export default function Contact() {
       <div className="back-to-top-container">
         <button
           className="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="Back to top"
+          onClick={() => {
+            const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+              ? "auto"
+              : "smooth";
+            window.scrollTo({ top: 0, behavior });
+          }}
         >
           <svg className="svgIcon" viewBox="0 0 384 512">
             <path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"></path>

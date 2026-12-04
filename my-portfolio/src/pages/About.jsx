@@ -5,7 +5,10 @@ export default function About() {
   const scrollToContact = () => {
     const contactSection = document.getElementById("contact");
     if (contactSection) {
-      contactSection.scrollIntoView({ behavior: "smooth" });
+      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth";
+      contactSection.scrollIntoView({ behavior });
     }
   };
   return (
@@ -100,9 +103,14 @@ export default function About() {
           I’m always open to exciting projects, collaborations, or just a
           friendly conversation.
         </p>
-        <div className="arrow" onClick={scrollToContact}>
+        <button
+          type="button"
+          className="arrow"
+          aria-label="Scroll to contact section"
+          onClick={scrollToContact}
+        >
           ↓
-        </div>
+        </button>
       </div>
     </section>
   );
