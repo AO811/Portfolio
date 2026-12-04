@@ -111,13 +111,17 @@
   }
 
   .nav-links {
-    position: absolute;
-    top: calc(100% + 0.5rem);
+    position: fixed;
+    top: 4.75rem;
     right: 1rem;
     left: 1rem;
     display: none;
+    max-height: calc(100vh - 5.5rem);
+    max-height: calc(100dvh - 5.5rem);
     align-items: stretch;
     gap: 0.25rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 0.65rem;
     border: 1px solid var(--color-border);
     border-radius: 1rem;

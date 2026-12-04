@@ -6,8 +6,9 @@ import "./index.css";
 
 const savedPalette = window.localStorage.getItem("portfolio-palette");
 const savedMode = window.localStorage.getItem("portfolio-mode");
+const paletteOptions = ["neon-green", "blue-gold", "solar-ember", "violet-hour"];
 document.documentElement.dataset.palette =
-  savedPalette === "neon-green" ? "neon-green" : "blue-gold";
+  paletteOptions.includes(savedPalette) ? savedPalette : "blue-gold";
 document.documentElement.dataset.mode =
   ["system", "dark", "light"].includes(savedMode) ? savedMode : "system";
 
