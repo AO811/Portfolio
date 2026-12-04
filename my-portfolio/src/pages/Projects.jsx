@@ -1,5 +1,5 @@
 import "./Projects.css";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 
 import WiresharkImg1 from "../assets/Wireshark1.png";
 import EMSImg from "../assets/EMS.png";
@@ -48,44 +48,136 @@ function Projects() {
 
   // Add clones (for infinite loop)
   const extendedProjects = [projects[projects.length - 1], ...projects, projects[0]];
+  const projectCount = projects.length;
 
   const [currentIndex, setCurrentIndex] = useState(1);
   const [transitionEnabled, setTransitionEnabled] = useState(true);
-  const autoSlideRef = useRef(null);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+  const isAnimatingRef = useRef(false);
+  const currentIndexRef = useRef(1);
+  const trackRef = useRef(null);
+  const transitionTimeoutRef = useRef(null);
 
-  // Auto-slide every 8s
+  const finishTransition = useCallback((index) => {
+    if (!isAnimatingRef.current) return;
+
+    if (transitionTimeoutRef.current !== null) {
+      window.clearTimeout(transitionTimeoutRef.current);
+      transitionTimeoutRef.current = null;
+    }
+
+    if (index === projectCount + 1 || index === 0) {
+      const resetIndex = index === 0 ? projectCount : 1;
+      currentIndexRef.current = resetIndex;
+      setTransitionEnabled(false);
+      setCurrentIndex(resetIndex);
+      window.requestAnimationFrame(() => {
+        if (trackRef.current) {
+          trackRef.current.getBoundingClientRect();
+        }
+        window.requestAnimationFrame(() => {
+          setTransitionEnabled(true);
+          isAnimatingRef.current = false;
+          setIsTransitioning(false);
+        });
+      });
+      return;
+    }
+
+    isAnimatingRef.current = false;
+    setIsTransitioning(false);
+  }, [projectCount]);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = (event) => setPrefersReducedMotion(event.matches);
+
+    preference.addEventListener("change", updatePreference);
+    return () => preference.removeEventListener("change", updatePreference);
+  }, []);
+
+  const moveProject = useCallback((direction) => {
+    if (prefersReducedMotion) {
+      isAnimatingRef.current = false;
+      setIsTransitioning(false);
+      const realIndex =
+        currentIndexRef.current === 0
+          ? projectCount
+          : currentIndexRef.current === projectCount + 1
+            ? 1
+            : currentIndexRef.current;
+      const nextIndex = realIndex + direction;
+      currentIndexRef.current =
+        nextIndex < 1 ? projectCount : nextIndex > projectCount ? 1 : nextIndex;
+      setCurrentIndex(currentIndexRef.current);
+      return;
+    }
+
+    if (isAnimatingRef.current) return;
+
+    isAnimatingRef.current = true;
+    setIsTransitioning(true);
+    currentIndexRef.current += direction;
+    setCurrentIndex(currentIndexRef.current);
+    transitionTimeoutRef.current = window.setTimeout(
+      () => finishTransition(currentIndexRef.current),
+      700
+    );
+  }, [finishTransition, prefersReducedMotion, projectCount]);
+
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return undefined;
     }
 
-    autoSlideRef.current = setInterval(() => {
-      setCurrentIndex((prev) => prev + 1);
-    }, 8000);
+    const autoSlide = window.setInterval(() => moveProject(1), 8000);
+    return () => window.clearInterval(autoSlide);
+  }, [moveProject]);
 
-    return () => clearInterval(autoSlideRef.current);
+  useEffect(() => () => {
+    if (transitionTimeoutRef.current !== null) {
+      window.clearTimeout(transitionTimeoutRef.current);
+    }
   }, []);
 
-  const nextProject = () => setCurrentIndex((prev) => prev + 1);
-  const prevProject = () => setCurrentIndex((prev) => prev - 1);
-
-  // Handle looping at edges
-  const handleTransitionEnd = () => {
-    if (currentIndex === extendedProjects.length - 1) {
-      setTransitionEnabled(false);
-      setCurrentIndex(1);
-    } else if (currentIndex === 0) {
-      setTransitionEnabled(false);
-      setCurrentIndex(extendedProjects.length - 2);
+  const handleTransitionEnd = (event) => {
+    if (event.target !== event.currentTarget || event.propertyName !== "transform") {
+      return;
     }
+
+    finishTransition(currentIndexRef.current);
   };
 
-  // Re-enable transition after jump
   useEffect(() => {
-    if (!transitionEnabled) {
-      requestAnimationFrame(() => setTransitionEnabled(true));
+    if (!prefersReducedMotion || !isAnimatingRef.current) return;
+
+    if (transitionTimeoutRef.current !== null) {
+      window.clearTimeout(transitionTimeoutRef.current);
+      transitionTimeoutRef.current = null;
     }
-  }, [transitionEnabled]);
+
+    const resetIndex =
+      currentIndexRef.current === 0
+        ? projectCount
+        : currentIndexRef.current === projectCount + 1
+          ? 1
+          : currentIndexRef.current;
+    currentIndexRef.current = resetIndex;
+    setTransitionEnabled(false);
+    setCurrentIndex(resetIndex);
+    isAnimatingRef.current = false;
+    setIsTransitioning(false);
+
+    window.requestAnimationFrame(() => {
+      if (trackRef.current) {
+        trackRef.current.getBoundingClientRect();
+      }
+      setTransitionEnabled(true);
+    });
+  }, [currentIndex, prefersReducedMotion, projectCount]);
 
   return (
     <section className="projects" id="projects">
@@ -93,6 +185,7 @@ function Projects() {
 
       <div className="project-slider">
         <div
+          ref={trackRef}
           className="project-track"
           style={{
             transform: `translateX(-${currentIndex * 100}%)`,
@@ -140,10 +233,20 @@ function Projects() {
       {/* Navigation */}
       <div className="project-selector-container">
         <div className="project-selector">
-          <button type="button" aria-label="Previous project" onClick={prevProject}>
+          <button
+            type="button"
+            aria-label="Previous project"
+            disabled={isTransitioning}
+            onClick={() => moveProject(-1)}
+          >
             ‹
           </button>
-          <button type="button" aria-label="Next project" onClick={nextProject}>
+          <button
+            type="button"
+            aria-label="Next project"
+            disabled={isTransitioning}
+            onClick={() => moveProject(1)}
+          >
             ›
           </button>
         </div>
